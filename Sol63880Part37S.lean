@@ -85,12 +85,14 @@ theorem dvd_sub_one_of_R_eq {r g A B : ℕ} (hr : r.Prime) (hg : 1 ≤ g)
       rw [hU, hd, e]
       omega
     refine ⟨?_, ?_⟩
-    · have h2 : r ∣ (r * A + (A - 1)) - r * A :=
-        Nat.dvd_sub (hSA ▸ hrS) ⟨A, rfl⟩ (by omega)
-      rwa [Nat.add_sub_cancel_left] at h2
-    · have h2 : r ∣ (r * B + (B - 1)) - r * B :=
-        Nat.dvd_sub (hUB ▸ hrU) ⟨B, rfl⟩ (by omega)
-      rwa [Nat.add_sub_cancel_left] at h2
+    · obtain ⟨c, hc⟩ := hSA ▸ hrS
+      refine ⟨c - A, ?_⟩
+      have h1 : A - 1 = r * c - r * A := by omega
+      rw [h1, ← mul_tsub]
+    · obtain ⟨c, hc⟩ := hUB ▸ hrU
+      refine ⟨c - B, ?_⟩
+      have h1 : B - 1 = r * c - r * B := by omega
+      rw [h1, ← mul_tsub]
 
 /-- `R(·, 2)` is antitone in the prime: for `2 ≤ a ≤ b`,
 `R b 2 ≤ R a 2`, since `R x 2 = (1 + x + x²) / (1 + x²)` and the
@@ -116,7 +118,8 @@ theorem R_two_antitone {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :
     intro x
     show (S x 2 : ℚ) / (U x 2 : ℚ) = _
     rw [hS, hU]
-  rw [hR b, hR a, div_le_div_iff (by positivity) (by positivity)]
+  rw [hR b, hR a, div_le_iff₀ (by positivity : (0 : ℚ) < 1 + (b : ℚ) ^ 2),
+    div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0 : ℚ) < 1 + (a : ℚ) ^ 2)]
   have hab' : (a : ℚ) ≤ b := by exact_mod_cast hab
   have ha' : (2 : ℚ) ≤ a := by exact_mod_cast ha
   have hb' : (2 : ℚ) ≤ b := le_trans ha' hab'
