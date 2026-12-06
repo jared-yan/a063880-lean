@@ -181,7 +181,9 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
         have hsum : (((12909 : ℚ) - (r : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) + (((r : ℚ) - (7148 : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) = 1 := by
           field_simp
           ring
-        have hprod : (0:ℚ) ≤ ((r : ℚ) - (7148 : ℚ)) * ((12909 : ℚ) - (r : ℚ)) := mul_nonneg (by have h1 : (7148:ℚ) ≤ (r:ℚ) := by exact_mod_cast (by omega : 7148 ≤ r); linarith) (by have h2 : (r:ℚ) ≤ 12909 := by exact_mod_cast hmid; linarith)
+        have hrlo' : (7148:ℚ) ≤ (r:ℚ) := by exact_mod_cast (by omega : 7148 ≤ r)
+        have hrhi' : (r:ℚ) ≤ 12909 := by exact_mod_cast hmid
+        have hprod : (0:ℚ) ≤ ((r : ℚ) - (7148 : ℚ)) * ((12909 : ℚ) - (r : ℚ)) := mul_nonneg (by linarith) (by linarith)
         have hident : (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583)
             = (((12909 : ℚ) - (r : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) * ((7148 : ℚ) * (219600 - 219583) * (219600/17 - (7148 : ℚ)) / (4 * 219583))
             + (((r : ℚ) - (7148 : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) * ((12909 : ℚ) * (219600 - 219583) * (219600/17 - (12909 : ℚ)) / (4 * 219583))
