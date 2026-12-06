@@ -165,7 +165,7 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     · -- argmax q: f ≤ F, then gcd leaves
       have hδq : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta 127 f := hsδ
       have hcap : f ≤ 3 := exp_le_of_delta_ge (by norm_num : 2 ≤ 127) (by linarith [hδq, hLB]) (by norm_num [delta, U] : delta 127 (3 + 1) < 7/134980807 / 2)
-      interval_cases f
+      rcases (by omega : f = 2 ∨ f = 3) with rfl | rfl
       · -- f = 2 (gcd leaf, G = 1)
         have hRq : R 127 2 = 16257/16130 := by norm_num [R, S, U, Finset.sum_range_succ]
         have hres2 : R r g = 196786000/196758471 := by
@@ -205,13 +205,13 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
   · -- window: B3 < r < B1n
     push_neg at hmid
     interval_cases r
-    · exact absurd hr (by decide)
+    · exact absurd hr (by norm_num)
     · exact win_ne_11_2_127_12911 hf hg hres
-    · exact absurd hr (by decide)
-    · exact absurd hr (by decide)
-    · exact absurd hr (by decide)
-    · exact absurd hr (by decide)
-    · exact absurd hr (by decide)
+    · exact absurd hr (by norm_num)
+    · exact absurd hr (by norm_num)
+    · exact absurd hr (by norm_num)
+    · exact absurd hr (by norm_num)
+    · exact absurd hr (by norm_num)
     · exact win_ne_11_2_127_12917 hf hg hres
 
 end Muse

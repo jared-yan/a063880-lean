@@ -85,19 +85,9 @@ theorem mid_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) (hr : r.Prim
   have her : (fun p => if p = 127 then f else g) r = g :=
     if_neg (by omega : r ≠ 127)
   have hs : s = 127 ∨ s = r := by simpa using hs_mem
-  rcases hs with rfl | rfl
-  · -- argmax r: δ(r, g) ≥ LB/2, but δ(r, g) ≤ 2/r² < LB/2.
-    have hsδ' : (1 - (12200 / 12103 : ℚ)
-          / (((127 : ℚ) / 126) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2
-        ≤ delta r g := by
-      simpa [her] using hsδ
-    have hδ2 : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
-    have hLB2 : (2 : ℚ) / (r : ℚ) ^ 2
-        < (1 - (12200 / 12103 : ℚ)
-          / (((127 : ℚ) / 126) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 := by
-      linarith [hLBgt]
-    linarith [hsδ', hδ2, hLB2]
+  rcases hs with hseq | hseq
   · -- argmax 127: θ₃/2 ≤ LB/2 caps f ≤ 3.
+    rw [hseq] at hsδ
     have hsδ' : (1 - (12200 / 12103 : ℚ)
           / (((127 : ℚ) / 126) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2
         ≤ delta 127 f := by
@@ -175,4 +165,16 @@ theorem mid_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) (hr : r.Prim
       have hle := Nat.le_of_dvd (by norm_num : 0 < 1) hG
       omega
 
+  · -- argmax r: δ(r, g) ≥ LB/2, but δ(r, g) ≤ 2/r² < LB/2.
+    rw [hseq] at hsδ
+    have hsδ' : (1 - (12200 / 12103 : ℚ)
+          / (((127 : ℚ) / 126) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2
+        ≤ delta r g := by
+      simpa [her] using hsδ
+    have hδ2 : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
+    have hLB2 : (2 : ℚ) / (r : ℚ) ^ 2
+        < (1 - (12200 / 12103 : ℚ)
+          / (((127 : ℚ) / 126) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 := by
+      linarith [hLBgt]
+    linarith [hsδ', hδ2, hLB2]
 end Muse
