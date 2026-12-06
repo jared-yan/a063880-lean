@@ -132,3 +132,5 @@ theorem sq_le_of_delta_ge {p : ℕ} (hp : 2 ≤ p) {e : ℕ} (he : 2 ≤ e) {c :
   exact hgoal
 
 end Muse
+
+-- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning

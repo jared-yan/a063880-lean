@@ -169,3 +169,5 @@ theorem R_three_two : R 3 2 = 13 / 10 := by norm_num [R, S, U, Finset.sum_range_
 theorem R_three_three : R 3 3 = 10 / 7 := by norm_num [R, S, U, Finset.sum_range_succ]
 
 end Muse
+
+-- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning

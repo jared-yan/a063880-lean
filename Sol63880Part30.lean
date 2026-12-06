@@ -1053,3 +1053,5 @@ theorem rest_two_card_ne_two {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
 
 end Muse
 
+
+-- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning

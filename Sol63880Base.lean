@@ -301,3 +301,5 @@ theorem sigma_eq_prod {n : ℕ} (hn : n ≠ 0) :
   rw [ArithmeticFunction.sigma_one_apply_prime_pow hpp]
 
 end Muse
+
+-- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning
