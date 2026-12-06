@@ -28,7 +28,8 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       have e1 : (((12918 - 1 : ℕ) : ℚ) + 1) = (12918 : ℚ) := by
         exact_mod_cast (show (12918 - 1 : ℕ) + 1 = 12918 by omega)
       have e2 : (((12918 - 1 : ℕ) : ℚ)) = (12918 : ℚ) - 1 := by
-        exact_mod_cast (show (12918 - 1 : ℕ) = 12918 - 1 by omega)
+        rw [Nat.cast_sub (by norm_num : 1 ≤ 12918)]
+        norm_num
       rwa [e1, e2] at h
     have hle : (12918 : ℚ) / ((12918 : ℚ) - 1) ≤ 219600/219583 := by norm_num
     have hlt_q : R 127 f < (127 : ℚ) / ((127 : ℚ) - 1) := R_lt (by norm_num) (by omega)
@@ -37,6 +38,7 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       have h1 : R 127 f * R r g < (127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)) := by
         exact mul_lt_mul hlt_q (le_of_lt hlt_r) (by have h1 : (1:ℚ) ≤ R r g := R_ge_one (show 1 ≤ g by omega); linarith) (by norm_num)
       have h2 : (127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)) ≤ (127 : ℚ) / ((127 : ℚ) - 1) * 219600/219583 := by
+        rw [mul_div_assoc]
         exact mul_le_mul_of_nonneg_left (le_trans hC hle) (by norm_num)
       exact lt_of_lt_of_le h1 h2
     have hval : (127 : ℚ) / ((127 : ℚ) - 1) * 219600/219583 = 12200/12103 := by norm_num
@@ -48,7 +50,7 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     have hm_r : R r 2 ≤ R r g := by
       have hh := R_mono (p := r) hr2 (show 1 ≤ 2 by norm_num) (g - 2)
       rwa [show 2 + (g - 2) = g by omega] at hh
-    have hanti : R 7147 2 ≤ R r 2 := R_two_antitone (by norm_num) hmin
+    have hanti : R 7147 2 ≤ R r 2 := R_two_antitone hr2 hmin
     have hnn1 : (0:ℚ) ≤ R 7147 2 := by have h1 : (1:ℚ) ≤ R 7147 2 := R_ge_one (show 1 ≤ 2 by norm_num); linarith
     have hnn2 : (0:ℚ) ≤ R 127 f := by have h1 : (1:ℚ) ≤ R 127 f := R_ge_one (show 1 ≤ f by omega); linarith
     have hge : R 127 2 * R 7147 2 ≤ R 127 f * R r g := mul_le_mul hm_q (le_trans hanti hm_r) hnn1 hnn2
@@ -60,11 +62,13 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     have hqr' : r ≠ 127 := by omega
     have hqr'' : 127 ≠ r := by omega
     have hB1r : (r : ℚ) < 219600/17 := by
-      have h1 : (r : ℚ) ≤ ((12918 - 1 : ℕ) : ℚ) := by exact_mod_cast (by omega : r ≤ 12918 - 1)
-      have h2 : ((12918 - 1 : ℕ) : ℚ) < 219600/17 := by norm_num
+      have h1 : (r : ℚ) ≤ 12917 := by exact_mod_cast (by omega : r ≤ 12917)
+      have h2 : (12917 : ℚ) < 219600/17 := by norm_num
       linarith
     have hCgt : 219600/219583 < (r : ℚ) / ((r : ℚ) - 1) := by
-      rw [div_lt_iff₀ (by have h2 : (2:ℚ) ≤ r := by exact_mod_cast hr2; linarith : (0:ℚ) < (r:ℚ) - 1)]
+      have h2 : (2 : ℚ) ≤ (r : ℚ) := by exact_mod_cast hr2
+      have hpos : (0 : ℚ) < (r : ℚ) - 1 := by linarith
+      rw [lt_div_iff₀ hpos]
       rw [show (219600/219583 : ℚ) = (219600 : ℚ) / (219583 : ℚ) from by norm_num, div_mul_eq_mul_div, div_lt_iff₀ (by norm_num : (0:ℚ) < (219583 : ℚ))]
       have h1 : ((219600 : ℚ) - 219583) * (r : ℚ) < 219600 := by
         have hmul := mul_lt_mul_of_pos_left hB1r (show (0:ℚ) < (219600 : ℚ) - 219583 by norm_num)
@@ -72,7 +76,7 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
         linarith [hmul, e]
       nlinarith [h1]
     have hlt : (12200/12103 : ℚ) < (127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)) := by
-      rw [show (12200/12103 : ℚ) = ((127 : ℚ) / ((127 : ℚ) - 1)) * 219600/219583 from by norm_num]
+      rw [show (12200/12103 : ℚ) = ((127 : ℚ) / ((127 : ℚ) - 1)) * (219600/219583) from by norm_num]
       exact mul_lt_mul_of_pos_left hCgt (by norm_num)
     have hprod2 : ∏ p ∈ ({127, r} : Finset ℕ), R p ((fun p => if p = 127 then f else g) p) = R 127 f * R r g := by
       rw [Finset.prod_pair hqr'']; simp [hqr']
@@ -80,6 +84,7 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       rw [hprod2]; exact hres
     have hC : ∏ p ∈ ({127, r} : Finset ℕ), ((p : ℚ) / ((p : ℚ) - 1)) = (127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)) := by
       rw [Finset.prod_pair hqr'']
+      norm_num
     have hcard : ({127, r} : Finset ℕ).card = 2 := Finset.card_pair hqr''
     obtain ⟨s, hs_mem, hsδ⟩ := exists_delta_ge_of_prod_eq (t := ({127, r} : Finset ℕ)) (ht := ⟨127, by simp⟩)
       (hp11 := by
@@ -92,10 +97,11 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     rw [hcard, hC] at hsδ
     have hCr : (12909 : ℚ) / ((12909 : ℚ) - 1) ≤ (r : ℚ) / ((r : ℚ) - 1) := by
       have h := div_pred_le (p := r - 1) (q := 12909) (by omega) (by omega)
-      have hr1 : ((r : ℚ) - 1) + 1 = (r : ℚ) := by
-        have hr0 : (1:ℚ) ≤ (r : ℚ) := by exact_mod_cast (by omega : 1 ≤ r)
-        linarith
-      rwa [hr1] at h
+      have hr2' : (((r - 1 : ℕ) : ℚ)) = (r : ℚ) - 1 := by
+        rw [Nat.cast_sub (by omega : 1 ≤ r)]
+        norm_num
+      have hr1 : (((r - 1 : ℕ) : ℚ) + 1) = (r : ℚ) := by linarith [hr2']
+      rwa [hr1, hr2'] at h
     have hLB : 7/134980807 ≤ 1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1))) := by
       have h1 : 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1))) ≤ 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((12909 : ℚ) / ((12909 : ℚ) - 1))) := by
         apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
