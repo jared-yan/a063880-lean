@@ -289,3 +289,5 @@ theorem lemmaA {t : Finset ℕ} (ht : t.Nonempty) (hp11 : ∀ p ∈ t, 11 ≤ p)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

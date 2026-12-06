@@ -192,3 +192,5 @@ theorem ured_pos (p e : ℕ) : 0 < ured p e :=
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

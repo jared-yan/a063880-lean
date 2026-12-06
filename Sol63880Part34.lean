@@ -295,3 +295,5 @@ theorem lemmaB' {t J : Finset ℕ} (hJ : J ⊆ t) (hJne : J.Nonempty)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

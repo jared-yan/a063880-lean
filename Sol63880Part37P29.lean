@@ -106,3 +106,5 @@ theorem triple_ne_29_31_37 {e f g : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 �
             linarith [hτ37_g_31_2, hlt_29, hle]
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

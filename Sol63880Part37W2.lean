@@ -598,3 +598,5 @@ theorem win_ne_17_2_29_443 {f g : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) :
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

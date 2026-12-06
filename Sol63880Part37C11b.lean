@@ -1033,3 +1033,5 @@ theorem pair_c_ne_11_2_151 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     · exact absurd hr (by norm_num)
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

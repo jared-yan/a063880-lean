@@ -337,3 +337,5 @@ theorem pair_a_ne_19_2_23 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     omega
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

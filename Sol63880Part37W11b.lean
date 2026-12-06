@@ -431,3 +431,5 @@ theorem pair_ne_11_251 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤
   · exact pair_cd_ne_11_2_251 hf hg hr hqr h
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

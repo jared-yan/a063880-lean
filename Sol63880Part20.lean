@@ -98,3 +98,5 @@ theorem factorization_eq_one_of_a_two_b_three {n : ℕ} (hA : A n)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

@@ -98,3 +98,5 @@ theorem prod_C_ne {t : Finset ℕ} (ht : t.Nonempty)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

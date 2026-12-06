@@ -1045,3 +1045,5 @@ theorem triple_ne_23_37_43 {e f g : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 �
             linarith [hτ43_g_37_2, hlt_23, hle]
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

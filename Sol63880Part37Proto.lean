@@ -178,3 +178,5 @@ theorem mid_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) (hr : r.Prim
       linarith [hLBgt]
     linarith [hsδ', hδ2, hLB2]
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

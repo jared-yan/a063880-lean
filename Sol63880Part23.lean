@@ -271,3 +271,5 @@ theorem sq_lt_of_general_eq {x A B : ℕ} (hx : 0 < x) (hA : 0 < A)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

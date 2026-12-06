@@ -173,3 +173,5 @@ end Muse
 -- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

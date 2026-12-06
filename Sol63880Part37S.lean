@@ -136,3 +136,5 @@ theorem R_two_antitone {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

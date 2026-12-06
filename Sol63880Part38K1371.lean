@@ -2602,3 +2602,5 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
       linarith [hQ, hQ2]
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

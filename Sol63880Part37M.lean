@@ -1777,3 +1777,5 @@ theorem pair_dead_17_23 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

@@ -15589,3 +15589,5 @@ theorem triple_ne_17_53_67 {e f g : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 �
             linarith [hτ67_g_53_2, hlt_17, hle]
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

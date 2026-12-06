@@ -813,3 +813,5 @@ theorem pair_c_ne_13_2_67 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     · exact win_ne_13_2_67_179 hf hg hres
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

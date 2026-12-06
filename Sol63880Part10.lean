@@ -67,3 +67,5 @@ theorem seven_dvd_U_imp_odd {p e : ℕ} (h : 7 ∣ U p e) : e % 2 = 1 := by
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

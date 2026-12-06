@@ -621,3 +621,5 @@ theorem pair_cd_ne_11_2_251 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
   omega
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

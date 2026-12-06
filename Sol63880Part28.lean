@@ -89,3 +89,5 @@ theorem exists_mersenne_hook_v2 {n : ℕ} (hA : A n) (h2 : 2 ∈ n.primeFactors)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

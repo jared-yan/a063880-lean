@@ -94,3 +94,5 @@ theorem R_three_four : R 3 4 = 121 / 82 := by
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

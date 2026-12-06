@@ -154,3 +154,5 @@ theorem hook_criterion {ℓ q e : ℕ} (hℓ : ℓ.Prime) (hℓ2 : ℓ ≠ 2)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

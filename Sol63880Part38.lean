@@ -1655,3 +1655,5 @@ theorem rest_card_ne_three {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
     · exact kept_ne_29_139 hpe hqe hre hrp hqr hprod3
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

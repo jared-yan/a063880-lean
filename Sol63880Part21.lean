@@ -74,3 +74,5 @@ theorem odd_prod_eq_of_a_eq_five {n : ℕ} (hA : A n)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

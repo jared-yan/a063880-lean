@@ -217,3 +217,5 @@ theorem padicValNat_three_U_two_odd {a : ℕ} (ha : a % 2 = 1) :
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

@@ -123,3 +123,5 @@ theorem eq13_rest {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
 end Muse
 
 -- full-chain rebuild 2026-12-06
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)

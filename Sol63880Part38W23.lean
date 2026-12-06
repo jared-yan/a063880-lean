@@ -1328,3 +1328,5 @@ theorem kept_ne_23_139 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤
   omega
 
 end Muse
+
+-- cold-run verification bust (BOUNDARY-01 final acceptance)
