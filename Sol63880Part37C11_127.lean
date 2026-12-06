@@ -150,10 +150,14 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       rw [hseq] at hsδ
       have hδr : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta r g := by simpa [hqr'] using hsδ
       have hδcap : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
-      have hLB4 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) ≤ 4 / (r : ℚ) ^ 2 := by linarith [hδr, hδcap]
+      have hLB4 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) ≤ 4 / (r : ℚ) ^ 2 := by
+        have h1 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ 2 / (r : ℚ) ^ 2 :=
+          le_trans hδr hδcap
+        linarith [h1]
       have hpsi_le : (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583) ≤ 1 := by
         have hr0 : (0:ℚ) < (r:ℚ) := by exact_mod_cast (by omega : 0 < r)
-        have hr1 : (0:ℚ) < (r:ℚ) - 1 := by have h2 : (2:ℚ) ≤ r := by exact_mod_cast hr2; linarith
+        have h2 : (2:ℚ) ≤ (r:ℚ) := by exact_mod_cast hr2
+        have hr1 : (0:ℚ) < (r:ℚ) - 1 := by linarith
         have e1 : 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1))) = 219600/219583 / ((r : ℚ) / ((r : ℚ) - 1)) := by
           have hCq0 : ((127 : ℚ) / ((127 : ℚ) - 1)) ≠ 0 := by norm_num
           rw [show (12200/12103 : ℚ) = ((127 : ℚ) / ((127 : ℚ) - 1)) * 219600/219583 from by norm_num]
