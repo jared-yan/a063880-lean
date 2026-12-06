@@ -1,0 +1,102 @@
+name: lean-compile
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Target module (e.g. Sol63880Part37P19)"
+        required: true
+        type: string
+      axiom_check:
+        description: "Run #print axioms for the target's theorems"
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Fetch dependency cache (Mathlib)
+        run: lake exe cache get
+
+      - name: Build the A063880 statement module
+        run: lake build 'FormalConjectures.OEIS.«63880»'
+
+      - name: Compile Sol chain up to target
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          mkdir -p artifacts
+          python3 - <<'PYEOF'
+          import os, re, subprocess, sys, time
+          target = os.environ["TARGET"]
+          files = [f[:-5] for f in os.listdir(".") if f.startswith("Sol63880") and f.endswith(".lean")]
+          deps = {}
+          for m in files:
+              with open(m + ".lean") as fh:
+                  deps[m] = re.findall(r"^import\s+(Sol63880\S+)", fh.read(), re.M)
+          order, seen = [], set()
+          def visit(m):
+              if m in seen:
+                  return
+              seen.add(m)
+              for d in deps.get(m, []):
+                  visit(d)
+              order.append(m)
+          visit(target)
+          print("compile order:", order, flush=True)
+          for m in order:
+              out = f".lake/build/lib/lean/{m}.olean"
+              if os.path.exists(out):
+                  print(f"== {m}: olean exists, skip", flush=True)
+                  continue
+              print(f"== {m}: compiling ...", flush=True)
+              t0 = time.time()
+              with open(f"artifacts/{m}.log", "w") as log:
+                  r = subprocess.run(["lake", "env", "lean", "-o", out, m + ".lean"],
+                                     stdout=log, stderr=subprocess.STDOUT)
+              print(f"== {m}: exit={r.returncode} in {time.time() - t0:.0f}s", flush=True)
+              if r.returncode != 0:
+                  print(open(f"artifacts/{m}.log").read()[-6000:], flush=True)
+                  sys.exit(1)
+          PYEOF
+
+      - name: Axiom check
+        if: ${{ inputs.axiom_check }}
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, re
+          target = os.environ["TARGET"]
+          src = open(target + ".lean").read()
+          names = re.findall(r"^(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", src, re.M)
+          with open("AxiomCheckCI.lean", "w") as fh:
+              fh.write(f"import {target}\n\n")
+              for n in names:
+                  fh.write(f"#print axioms Muse.{n}\n")
+          print(f"{len(names)} theorems in {target}")
+          PYEOF
+          cat AxiomCheckCI.lean
+          lake env lean AxiomCheckCI.lean 2>&1 | tee "artifacts/${TARGET}-axioms.log"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.target }}-results
+          path: |
+            artifacts/
+            .lake/build/lib/lean/${{ inputs.target }}.olean
+          if-no-files-found: warn

@@ -1,0 +1,5 @@
+import Sol63880Part26
+
+#print axioms Muse.padicValNat_five_S_two_of_mod_four_eq_three
+#print axioms Muse.padicValNat_five_U_two_of_mod_four_eq_three
+#print axioms Muse.eq5_balance_a_mod_four_eq_three
