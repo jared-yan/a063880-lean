@@ -30,6 +30,14 @@ jobs:
       - name: Fetch dependency cache (Mathlib)
         run: lake exe cache get
 
+      - name: Restore chain build cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'Sol63880*.lean') }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-
+
       - name: Build the A063880 statement module
         run: lake build 'FormalConjectures.OEIS.«63880»'
 
@@ -39,7 +47,7 @@ jobs:
         run: |
           mkdir -p artifacts
           python3 - <<'PYEOF'
-          import os, re, subprocess, sys, time
+          import hashlib, json, os, re, subprocess, sys, time
           target = os.environ["TARGET"]
           files = [f[:-5] for f in os.listdir(".") if f.startswith("Sol63880") and f.endswith(".lean")]
           deps = {}
@@ -56,10 +64,19 @@ jobs:
               order.append(m)
           visit(target)
           print("compile order:", order, flush=True)
+          hashfile = ".lake/build/sol-hashes.json"
+          recorded = {}
+          if os.path.exists(hashfile):
+              with open(hashfile) as fh:
+                  recorded = json.load(fh)
+          def srchash(m):
+              with open(m + ".lean", "rb") as fh:
+                  return hashlib.sha256(fh.read()).hexdigest()
           for m in order:
               out = f".lake/build/lib/lean/{m}.olean"
-              if os.path.exists(out):
-                  print(f"== {m}: olean exists, skip", flush=True)
+              h = srchash(m)
+              if m != target and os.path.exists(out) and recorded.get(m) == h:
+                  print(f"== {m}: cached (source hash match), skip", flush=True)
                   continue
               print(f"== {m}: compiling ...", flush=True)
               t0 = time.time()
@@ -70,6 +87,9 @@ jobs:
               if r.returncode != 0:
                   print(open(f"artifacts/{m}.log").read()[-6000:], flush=True)
                   sys.exit(1)
+              recorded[m] = h
+              with open(hashfile, "w") as fh:
+                  json.dump(recorded, fh)
           PYEOF
 
       - name: Axiom check
