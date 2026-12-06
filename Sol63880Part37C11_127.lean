@@ -174,15 +174,15 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
         have hx1 : (1:ℚ) < ((7148 : ℚ) * (219600 - 219583) * (219600/17 - (7148 : ℚ)) / (4 * 219583)) := by norm_num
         have hx2 : (1:ℚ) < ((12909 : ℚ) * (219600 - 219583) * (219600/17 - (12909 : ℚ)) / (4 * 219583)) := by norm_num
         have hne : ((12909 : ℚ) - (7148 : ℚ)) ≠ 0 := by norm_num
+        have hrlo' : (7148:ℚ) ≤ (r:ℚ) := by exact_mod_cast (by omega : 7148 ≤ r)
+        have hrhi' : (r:ℚ) ≤ 12909 := by exact_mod_cast hmid
         have hw1 : (0:ℚ) ≤ (((12909 : ℚ) - (r : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) := by
-          apply div_nonneg (by have h1 : (r:ℚ) ≤ 12909 := by exact_mod_cast hmid; linarith) (by norm_num)
+          apply div_nonneg (by linarith) (by norm_num)
         have hw2 : (0:ℚ) ≤ (((r : ℚ) - (7148 : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) := by
-          apply div_nonneg (by have h1 : (7148:ℚ) ≤ (r:ℚ) := by exact_mod_cast (by omega : 7148 ≤ r); linarith) (by norm_num)
+          apply div_nonneg (by linarith) (by norm_num)
         have hsum : (((12909 : ℚ) - (r : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) + (((r : ℚ) - (7148 : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) = 1 := by
           field_simp
           ring
-        have hrlo' : (7148:ℚ) ≤ (r:ℚ) := by exact_mod_cast (by omega : 7148 ≤ r)
-        have hrhi' : (r:ℚ) ≤ 12909 := by exact_mod_cast hmid
         have hprod : (0:ℚ) ≤ ((r : ℚ) - (7148 : ℚ)) * ((12909 : ℚ) - (r : ℚ)) := mul_nonneg (by linarith) (by linarith)
         have hident : (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583)
             = (((12909 : ℚ) - (r : ℚ)) / ((12909 : ℚ) - (7148 : ℚ))) * ((7148 : ℚ) * (219600 - 219583) * (219600/17 - (7148 : ℚ)) / (4 * 219583))
