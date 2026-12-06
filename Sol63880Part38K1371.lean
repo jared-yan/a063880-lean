@@ -751,6 +751,7 @@ theorem pair38_c_ne_13_5_71 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     · exact absurd hr (by norm_num)
     · exact absurd hr (by norm_num)
 
+set_option maxHeartbeats 3200000 in
 theorem pair38_c_ne_13_6_71 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     (hr : r.Prime) (hqr : 71 < r) :
     R 13 6 * R 71 f * R r g ≠ 100 / 91 := by
@@ -1881,6 +1882,7 @@ theorem pair38_f_ne_71_3_13 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     · exact absurd hr (by norm_num)
     · exact absurd hr (by norm_num)
 
+set_option maxHeartbeats 3200000 in
 theorem pair38_f_ne_71_4_13 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     (hr : r.Prime) (hqr : 13 < r) :
     R 71 4 * R 13 f * R r g ≠ 100 / 91 := by
@@ -2464,29 +2466,30 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
   have hrB1 : r < 12000 := by
     by_contra hcon
     push_neg at hcon
-    have hC : (r : ℚ) / ((r : ℚ) - 1) ≤ (12000 : ℚ) / ((12000 : ℚ) - 1) := by
-      have h := div_pred_le (p := 11999) (q := r) (by omega) (by norm_num)
-      have e1 : (((11999 : ℕ) : ℚ) + 1) = (12000 : ℚ) := by
-        exact_mod_cast (show (11999 : ℕ) + 1 = 12000 by omega)
-      have e2 : (((11999 : ℕ) : ℚ)) = (12000 : ℚ) - 1 := by
-        rw [Nat.cast_sub (by norm_num : 1 ≤ 11999)]
+    have hC : (r : ℚ) / ((r : ℚ) - 1) ≤ ((12000 : ℚ) / ((12000 : ℚ) - 1)) := by
+      have h := div_pred_le (p := 12000 - 1) (q := r) (by omega) (by norm_num)
+      have e1 : (((12000 - 1 : ℕ) : ℚ) + 1) = (12000 : ℚ) := by
+        exact_mod_cast (show (12000 - 1 : ℕ) + 1 = 12000 by omega)
+      have e2 : (((12000 - 1 : ℕ) : ℚ)) = (12000 : ℚ) - 1 := by
+        rw [Nat.cast_sub (by norm_num : 1 ≤ 12000)]
         norm_num
       rwa [e1, e2] at h
-    have hltp : R 13 e < (13 : ℚ) / ((13 : ℚ) - 1) := R_lt (by norm_num) (by omega)
-    have hltq : R 71 f < (71 : ℚ) / ((71 : ℚ) - 1) := R_lt (by norm_num) (by omega)
+    have hltp : R 13 e < ((13 : ℚ) / ((13 : ℚ) - 1)) := R_lt (by norm_num) (by omega)
+    have hltq : R 71 f < ((71 : ℚ) / ((71 : ℚ) - 1)) := R_lt (by norm_num) (by omega)
     have hltr : R r g < (r : ℚ) / ((r : ℚ) - 1) := R_lt hr2 (by omega)
     have hpos : (0:ℚ) < R 13 e * R 71 f := by
       have h1 : (1:ℚ) ≤ R 13 e := R_ge_one (show 1 ≤ e by omega)
       have h2 : (1:ℚ) ≤ R 71 f := R_ge_one (show 1 ≤ f by omega)
       have h3 : (1:ℚ) * 1 ≤ R 13 e * R 71 f := mul_le_mul h1 h2 (by norm_num) (by linarith [h1])
-      simpa using h3
+      rw [mul_one] at h3
+      linarith [h3]
     have hnn : (0:ℚ) ≤ R 13 e * R 71 f := le_of_lt hpos
     have hstep : R 13 e * R 71 f * R r g < R 13 e * R 71 f * ((r : ℚ) / ((r : ℚ) - 1)) := mul_lt_mul_of_pos_left hltr hpos
-    have hstep2 : R 13 e * R 71 f * ((r : ℚ) / ((r : ℚ) - 1)) ≤ R 13 e * R 71 f * (12000 : ℚ) / ((12000 : ℚ) - 1) := mul_le_mul_of_nonneg_left hC hnn
-    have hstep3 : R 13 e * R 71 f * (12000 : ℚ) / ((12000 : ℚ) - 1) < (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (12000 : ℚ) / ((12000 : ℚ) - 1) := by
+    have hstep2 : R 13 e * R 71 f * ((r : ℚ) / ((r : ℚ) - 1)) ≤ R 13 e * R 71 f * ((12000 : ℚ) / ((12000 : ℚ) - 1)) := mul_le_mul_of_nonneg_left hC hnn
+    have hstep3 : R 13 e * R 71 f * ((12000 : ℚ) / ((12000 : ℚ) - 1)) < ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((12000 : ℚ) / ((12000 : ℚ) - 1)) := by
       apply mul_lt_mul_of_pos_right _ (by norm_num)
       exact mul_lt_mul hltp (le_of_lt hltq) (by have h2 : (1:ℚ) ≤ R 71 f := R_ge_one (show 1 ≤ f by omega); linarith) (by norm_num)
-    have hval : (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (12000 : ℚ) / ((12000 : ℚ) - 1) = 100 / 91 := by norm_num
+    have hval : ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((12000 : ℚ) / ((12000 : ℚ) - 1)) = 100 / 91 := by norm_num
     linarith [h, hstep, hstep2, hstep3, hval]
   by_cases htop : 11992 < r
   · interval_cases r
@@ -2516,20 +2519,22 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
       have e71 : ((fun p => if p = 13 then e else if p = 71 then f else g)) 71 = f := rfl
       have er : ((fun p => if p = 13 then e else if p = 71 then f else g)) r = g := by simp only [hr13, hqr', if_false]
       rw [e13, e71, er]
-    have hC3 : ∏ p ∈ ({13, 71, r} : Finset ℕ), ((p : ℚ) / ((p : ℚ) - 1)) = (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1) := by
+      rw [mul_assoc]
+    have hC3 : ∏ p ∈ ({13, 71, r} : Finset ℕ), ((p : ℚ) / ((p : ℚ) - 1)) = ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)) := by
       rw [Finset.prod_insert h13ni, Finset.prod_insert h71ni, Finset.prod_singleton]
+      simp only [Nat.cast_ofNat, mul_assoc]
     have hτ : ∏ p ∈ ({13, 71, r} : Finset ℕ), R p ((fun p => if p = 13 then e else if p = 71 then f else g) p) = 100 / 91 := by
       rw [hprod3]; exact h
-    have hCr : (11992 : ℚ) / ((11992 : ℚ) - 1) ≤ (r : ℚ) / ((r : ℚ) - 1) := by
+    have hCr : ((11992 : ℚ) / ((11992 : ℚ) - 1)) ≤ (r : ℚ) / ((r : ℚ) - 1) := by
       have h := div_pred_le (p := r - 1) (q := 11992) (by omega) (by omega)
       have hr2' : (((r - 1 : ℕ) : ℚ)) = (r : ℚ) - 1 := by
         rw [Nat.cast_sub (by omega : 1 ≤ r)]
         norm_num
       have hr1 : (((r - 1 : ℕ) : ℚ) + 1) = (r : ℚ) := by linarith [hr2']
       rwa [hr1, hr2'] at h
-    have hlt : (100 / 91 : ℚ) < (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1) := by
-      have h1 : (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (11992 : ℚ) / ((11992 : ℚ) - 1) ≤ (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1) := mul_le_mul_of_nonneg_left hCr (by norm_num)
-      have h2 : (100 / 91 : ℚ) < (13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (11992 : ℚ) / ((11992 : ℚ) - 1) := by norm_num
+    have hlt : (100 / 91 : ℚ) < ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)) := by
+      have h1 : ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((11992 : ℚ) / ((11992 : ℚ) - 1)) ≤ ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)) := mul_le_mul_of_nonneg_left hCr (by norm_num : (0:ℚ) ≤ ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)))
+      have h2 : (100 / 91 : ℚ) < ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((11992 : ℚ) / ((11992 : ℚ) - 1)) := by norm_num
       linarith [h1, h2]
     obtain ⟨s, hs_mem, hsδ⟩ := exists_delta_ge_of_prod_eq (t := ({13, 71, r} : Finset ℕ)) (ht := ⟨13, by simp⟩)
       (hp11 := by
@@ -2542,16 +2547,16 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
       (e := (fun p => if p = 13 then e else if p = 71 then f else g)) (τ := 100 / 91) hτ (by rw [hC3]; exact hlt)
     rw [hcard, hC3] at hsδ
     have hs : s = 13 ∨ s = 71 ∨ s = r := by simpa using hs_mem
-    have hLB : (1/53959503 : ℚ) ≤ (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1))) / 3 := by
-      have h1 : (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1)) ≤ (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (11992 : ℚ) / ((11992 : ℚ) - 1)) := by
-        apply div_le_div_of_nonneg_left (by norm_num) (by norm_num)
-        exact mul_le_mul_of_nonneg_left hCr (by norm_num)
-      have h2 : (1/53959503 : ℚ) = (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (11992 : ℚ) / ((11992 : ℚ) - 1))) / 3 := by norm_num
+    have hLB : (1/53959503 : ℚ) ≤ (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 := by
+      have h1 : (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1))) ≤ (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((11992 : ℚ) / ((11992 : ℚ) - 1))) := by
+        apply div_le_div_of_nonneg_left (by norm_num : (0:ℚ) ≤ (100 / 91 : ℚ)) (by norm_num : (0:ℚ) < ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((11992 : ℚ) / ((11992 : ℚ) - 1)))
+        exact mul_le_mul_of_nonneg_left hCr (by norm_num : (0:ℚ) ≤ ((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)))
+      have h2 : (1/53959503 : ℚ) = (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((11992 : ℚ) / ((11992 : ℚ) - 1)))) / 3 := by norm_num
       linarith [h1, h2]
     rcases hs with hseq | hseq | hseq
     · -- argmax 13: e ≤ 6, per-e lemmas
       rw [hseq] at hsδ
-      have hδp : (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1))) / 3 ≤ delta 13 e := by simpa using hsδ
+      have hδp : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ delta 13 e := by simpa using hsδ
       have hcap : e ≤ 6 := exp_le_of_delta_ge (by norm_num : 2 ≤ 13) (by linarith [hδp, hLB]) (by norm_num [delta, U] : delta 13 (6 + 1) < 1/53959503)
       rcases (by omega : e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 5 ∨ e = 6) with rfl | rfl | rfl | rfl | rfl
       · exact pair38_c_ne_13_2_71 hf hg hr hqr h
@@ -2561,17 +2566,17 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
       · exact pair38_c_ne_13_6_71 hf hg hr hqr h
     · -- argmax 71: f ≤ 4, per-f lemmas
       rw [hseq] at hsδ
-      have hδq : (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1))) / 3 ≤ delta 71 f := by simpa using hsδ
+      have hδq : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ delta 71 f := by simpa using hsδ
       have hcap : f ≤ 4 := exp_le_of_delta_ge (by norm_num : 2 ≤ 71) (by linarith [hδq, hLB]) (by norm_num [delta, U] : delta 71 (4 + 1) < 1/53959503)
       rcases (by omega : f = 2 ∨ f = 3 ∨ f = 4) with rfl | rfl | rfl
-      · exact pair38_f_ne_71_2_13 he hg hr hqr (by rw [← h]; ring)
-      · exact pair38_f_ne_71_3_13 he hg hr hqr (by rw [← h]; ring)
-      · exact pair38_f_ne_71_4_13 he hg hr hqr (by rw [← h]; ring)
+      · exact pair38_f_ne_71_2_13 he hg hr (by omega) (by rw [← h]; ring)
+      · exact pair38_f_ne_71_3_13 he hg hr (by omega) (by rw [← h]; ring)
+      · exact pair38_f_ne_71_4_13 he hg hr (by omega) (by rw [← h]; ring)
     · -- argmax r: Q(r) > 0 contradicts delta(r,g) ≤ 2/r^2
       rw [hseq] at hsδ
-      have hδr : (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1))) / 3 ≤ delta r g := by simpa [hr13, hqr'] using hsδ
+      have hδr : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ delta r g := by simpa [hr13, hqr'] using hsδ
       have hδcap : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
-      have hcon : (1 - (100 / 91) / ((13 : ℚ) / ((13 : ℚ) - 1) * (71 : ℚ) / ((71 : ℚ) - 1) * (r : ℚ) / ((r : ℚ) - 1))) / 3 ≤ 2 / (r : ℚ) ^ 2 := le_trans hδr hδcap
+      have hcon : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ 2 / (r : ℚ) ^ 2 := le_trans hδr hδcap
       have hQ : (0:ℚ) < -((12000/11999) - 1) * (r : ℚ) ^ 2 + (12000/11999) * (r : ℚ) - 6 := by
         have hqa : (0:ℚ) < -((12000/11999) - 1) * (73 : ℚ) ^ 2 + (12000/11999) * (73 : ℚ) - 6 := by norm_num
         have hqb : (0:ℚ) < -((12000/11999) - 1) * (11992 : ℚ) ^ 2 + (12000/11999) * (11992 : ℚ) - 6 := by norm_num
