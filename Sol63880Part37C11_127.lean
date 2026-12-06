@@ -137,9 +137,13 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
         have hNat : 1501703 * S r g = 1501820 * U r g := by
           have hcast : (1501703 : ℚ) * (S r g : ℚ) = (1501820 : ℚ) * (U r g : ℚ) := by
             have hR : R r g = (S r g : ℚ) / (U r g : ℚ) := rfl
+            have hU : (U r g : ℚ) ≠ 0 := by
+              have h1 : (1:ℕ) ≤ U r g := by simp [U]
+              have h2 : (1:ℚ) ≤ (U r g : ℚ) := by exact_mod_cast h1
+              exact ne_of_gt (by linarith [h2] : (0:ℚ) < (U r g : ℚ))
             rw [hR] at hres2
-            field_simp at hres2 ⊢
-            linarith [hres2]
+            have h3 : (S r g : ℚ) = 1501820 / 1501703 * (U r g : ℚ) := (div_eq_iff hU).mp hres2
+            rw [h3]; ring
           exact_mod_cast hcast
         obtain ⟨hd1, hd2⟩ := dvd_sub_one_of_R_eq hr (by omega) (by norm_num : 1 ≤ 1501820) (by norm_num : 1 ≤ 1501703) (by decide : Nat.Coprime 1501820 1501703) hNat
         have hG : Nat.gcd (1501820 - 1) (1501703 - 1) = 1 := by decide
@@ -153,7 +157,10 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       have hLB4 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) ≤ 4 / (r : ℚ) ^ 2 := by
         have h1 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ 2 / (r : ℚ) ^ 2 :=
           le_trans hδr hδcap
-        linarith [h1]
+        have h2 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) ≤ (2 / (r : ℚ) ^ 2) * 2 :=
+          (div_le_iff₀ (by norm_num : (0:ℚ) < 2)).mp h1
+        have h3 : (2 / (r : ℚ) ^ 2) * 2 = 4 / (r : ℚ) ^ 2 := by ring
+        rwa [h3] at h2
       have hpsi_le : (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583) ≤ 1 := by
         have hr0 : (0:ℚ) < (r:ℚ) := by exact_mod_cast (by omega : 0 < r)
         have h2 : (2:ℚ) ≤ (r:ℚ) := by exact_mod_cast hr2
@@ -164,16 +171,13 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
           field_simp
         rw [e1] at hLB4
         have e2 : (1 - 219600/219583 / ((r : ℚ) / ((r : ℚ) - 1))) * (r : ℚ) ^ 2 = (r : ℚ) ^ 2 - 219600/219583 * ((r : ℚ) - 1) * (r : ℚ) := by
-          field_simp
-          ring
+          field_simp <;> ring
         have h2 : (1 - 219600/219583 / ((r : ℚ) / ((r : ℚ) - 1))) * (r : ℚ) ^ 2 ≤ 4 := by
           have h3 := (le_div_iff₀ (by positivity : (0:ℚ) < (r:ℚ) ^ 2)).mp hLB4
           exact h3
         rw [e2] at h2
         rw [div_le_iff₀ (by norm_num : (0:ℚ) < 4 * 219583)]
-        rw [show (219600/17 : ℚ) = (219600 : ℚ) / ((219600 : ℚ) - (219583 : ℚ)) from by norm_num, show (219600/219583 : ℚ) = (219600 : ℚ) / (219583 : ℚ) from by norm_num] at h2 ⊢
-        field_simp at h2 ⊢
-        linarith [h2]
+        nlinarith [h2]
       have hpsi_gt : (1:ℚ) < (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583) := by
         have hx1 : (1:ℚ) < ((7148 : ℚ) * (219600 - 219583) * (219600/17 - (7148 : ℚ)) / (4 * 219583)) := by norm_num
         have hx2 : (1:ℚ) < ((12909 : ℚ) * (219600 - 219583) * (219600/17 - (12909 : ℚ)) / (4 * 219583)) := by norm_num
