@@ -73,3 +73,5 @@ theorem eq3_rest {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

@@ -116,3 +116,5 @@ theorem eq2 {n : ℕ} (hA : A n) :
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

@@ -269,3 +269,5 @@ theorem sq_lt_of_general_eq {x A B : ℕ} (hx : 0 < x) (hA : 0 < A)
     _ < A * ∏ q ∈ x.primeFactors \ {P}, U q (x.factorization q) := hltP
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

@@ -49,3 +49,5 @@ theorem eq3 {n : ℕ} (hA : A n) :
   exact h1
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

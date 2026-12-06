@@ -84,3 +84,5 @@ theorem b_le_two_of_a_ge_three {n : ℕ} (hA : A n) (h2 : 2 ∈ n.primeFactors)
   linarith
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

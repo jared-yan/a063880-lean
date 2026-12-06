@@ -127,3 +127,5 @@ theorem four_dvd_sub_one_of_dvd_sq_add_one {p ℓ : ℕ} (hℓ : ℓ.Prime)
   rwa [hord] at hdvd
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

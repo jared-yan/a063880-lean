@@ -72,3 +72,5 @@ theorem odd_prod_eq_of_a_eq_five {n : ℕ} (hA : A n)
   norm_num
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

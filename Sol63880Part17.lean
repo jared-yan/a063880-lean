@@ -316,3 +316,5 @@ theorem eq5_balance {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
   linarith [hcast]
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

@@ -151,3 +151,5 @@ theorem exists_thirteen_pos_net {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2
   exact lt_irrefl _ hltp
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

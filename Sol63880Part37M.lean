@@ -1775,3 +1775,5 @@ theorem pair_dead_17_23 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f)
   linarith [h, hge, hprod]
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

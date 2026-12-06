@@ -96,3 +96,5 @@ theorem factorization_eq_one_of_a_two_b_three {n : ℕ} (hA : A n)
   exact (R_eq_one_iff hqprime (factorization_pos_of_mem hn hqPF)).mp hR1
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

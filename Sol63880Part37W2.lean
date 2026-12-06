@@ -596,3 +596,5 @@ theorem win_ne_17_2_29_443 {f g : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) :
         · norm_num [R, S, U, Finset.sum_range_succ] at hτ_443_2
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

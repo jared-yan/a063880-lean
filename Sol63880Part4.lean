@@ -151,3 +151,5 @@ theorem padicValNat_two_U_two {a : ℕ} (ha : 1 ≤ a) : padicValNat 2 (U 2 a) =
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

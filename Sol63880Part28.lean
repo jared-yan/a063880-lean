@@ -87,3 +87,5 @@ theorem exists_mersenne_hook_v2 {n : ℕ} (hA : A n) (h2 : 2 ∈ n.primeFactors)
     hook_criterion hℓ (mersenne_prime_ne_two hℓ hℓC) hqdvd⟩
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

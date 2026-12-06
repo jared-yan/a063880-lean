@@ -150,3 +150,5 @@ theorem prime_lt_prod_U_rest {n : ℕ} (hA : A n) {P : ℕ}
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

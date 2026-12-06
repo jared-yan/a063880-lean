@@ -90,3 +90,5 @@ theorem triple_ne_13_71_151 {e f g : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 
       linarith [hδ, hle, hlt2]
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

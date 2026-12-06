@@ -171,3 +171,5 @@ theorem R_three_three : R 3 3 = 10 / 7 := by norm_num [R, S, U, Finset.sum_range
 end Muse
 
 -- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning
+
+-- full-chain rebuild 2026-12-06

@@ -92,3 +92,5 @@ theorem R_three_four : R 3 4 = 121 / 82 := by
   norm_num [R, S, U, Finset.sum_range_succ]
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

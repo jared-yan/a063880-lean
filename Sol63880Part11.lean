@@ -66,3 +66,5 @@ theorem exists_seven_dvd_U_cases {n : ℕ} (hA : A n) (ha : n.factorization 2 = 
   exact ⟨p, hp, seven_dvd_U_cases h7⟩
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

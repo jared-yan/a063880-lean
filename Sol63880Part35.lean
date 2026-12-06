@@ -96,3 +96,5 @@ theorem prod_C_ne {t : Finset ℕ} (ht : t.Nonempty)
   exact hN
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

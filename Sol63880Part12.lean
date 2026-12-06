@@ -242,3 +242,5 @@ theorem exists_thirteen_dvd_U_cases {n : ℕ} (hA : A n) (ha : n.factorization 2
   exact ⟨q, hq, thirteen_dvd_U_cases h13⟩
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

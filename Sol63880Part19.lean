@@ -68,3 +68,5 @@ theorem R_le_ten_sevenths_of_a_eq_two {n : ℕ} (hA : A n)
   linarith
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

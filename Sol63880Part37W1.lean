@@ -568,3 +568,5 @@ theorem win_ne_11_2_193_359 {f g : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) :
         linarith [hτ_359_2, hlt_193, hle]
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

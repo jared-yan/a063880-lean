@@ -303,3 +303,5 @@ theorem sigma_eq_prod {n : ℕ} (hn : n ≠ 0) :
 end Muse
 
 -- cache-bust 2026-12-06: force rebuild after stale-olean cache poisoning
+
+-- full-chain rebuild 2026-12-06

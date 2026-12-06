@@ -96,3 +96,5 @@ theorem odd_part_eq {n : ℕ} (hA : A n) (h2 : 2 ∈ n.primeFactors) :
   exact hmaster
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

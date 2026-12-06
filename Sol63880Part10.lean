@@ -65,3 +65,5 @@ theorem seven_dvd_U_imp_odd {p e : ℕ} (h : 7 ∣ U p e) : e % 2 = 1 := by
   rcases hr7 with h|h|h|h|h|h|h <;> rw [h] at hmod <;> norm_num at hmod
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

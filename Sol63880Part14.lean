@@ -55,3 +55,5 @@ theorem v3_diff_of_mod_two_odd {q e : ℕ} (hq : q.Prime) (h2 : q % 3 = 2)
   ring
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

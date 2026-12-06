@@ -211,3 +211,5 @@ theorem v3_transfer_pos_to_neg {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

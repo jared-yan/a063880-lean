@@ -141,3 +141,5 @@ theorem sq_lt_rest {n : ℕ} (hA : A n) (ha : n.factorization 2 = 2)
   rwa [hcongr2] at hbound
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

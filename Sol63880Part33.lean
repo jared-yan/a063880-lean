@@ -287,3 +287,5 @@ theorem lemmaA {t : Finset ℕ} (ht : t.Nonempty) (hp11 : ∀ p ∈ t, 11 ≤ p)
   exact_mod_cast hbound4
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

@@ -190,3 +190,5 @@ theorem ured_pos (p e : ℕ) : 0 < ured p e :=
     (Nat.gcd_pos_of_pos_left _ (S_pos p e))
 
 end Muse
+
+-- full-chain rebuild 2026-12-06

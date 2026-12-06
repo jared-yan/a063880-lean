@@ -84,3 +84,5 @@ theorem eq5_balance_a_mod_four_eq_three {n : ℕ} (hA : A n)
   omega
 
 end Muse
+
+-- full-chain rebuild 2026-12-06
