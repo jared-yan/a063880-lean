@@ -39,7 +39,7 @@ theorem pair_ne_13_53 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) = 1 - delta 13 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) ≤ 281000/260533 / ((13 : ℚ) / ((13 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 14929/3386929 = 1 - 281000/260533 / ((13 : ℚ) / ((13 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 13) hδ (by norm_num [delta, U] : delta 13 (2 + 1) < 14929/3386929)
@@ -74,7 +74,7 @@ theorem pair_ne_13_59 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) = 1 - delta 13 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) ≤ 348200/322231 / ((13 : ℚ) / ((13 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 10603/4189003 = 1 - 348200/322231 / ((13 : ℚ) / ((13 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 13) hδ (by norm_num [delta, U] : delta 13 (2 + 1) < 10603/4189003)
@@ -109,7 +109,7 @@ theorem pair_ne_13_61 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) = 1 - delta 13 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) ≤ 372200/344253 / ((13 : ℚ) / ((13 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 2963/1491763 = 1 - 372200/344253 / ((13 : ℚ) / ((13 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 13) hδ (by norm_num [delta, U] : delta 13 (2 + 1) < 2963/1491763)
@@ -144,7 +144,7 @@ theorem pair_ne_13_67 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) = 1 - delta 13 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 13 e / ((13 : ℚ) / ((13 : ℚ) - 1)) ≤ 449000/414687 / ((13 : ℚ) / ((13 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 977/1796977 = 1 - 449000/414687 / ((13 : ℚ) / ((13 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 13) hδ (by norm_num [delta, U] : delta 13 (2 + 1) < 977/1796977)
@@ -179,7 +179,7 @@ theorem pair_ne_17_29 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 17 e / ((17 : ℚ) / ((17 : ℚ) - 1)) = 1 - delta 17 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 17 e / ((17 : ℚ) / ((17 : ℚ) - 1)) ≤ 84200/79261 / ((17 : ℚ) / ((17 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 237/1347437 = 1 - 84200/79261 / ((17 : ℚ) / ((17 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 3 := exp_le_of_delta_ge (by norm_num : 2 ≤ 17) hδ (by norm_num [delta, U] : delta 17 (3 + 1) < 237/1347437)
@@ -215,7 +215,7 @@ theorem pair_ne_19_23 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
     have key : R 19 e / ((19 : ℚ) / ((19 : ℚ) - 1)) = 1 - delta 19 e :=
       (div_eq_iff hCp0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 19 e / ((19 : ℚ) / ((19 : ℚ) - 1)) ≤ 53000/50323 / ((19 : ℚ) / ((19 : ℚ) - 1)) :=
-      (div_le_div_right hCp).mpr hpe
+      (div_le_div_iff_of_pos_right hCp).mpr hpe
     have h2 : 2137/956137 = 1 - 53000/50323 / ((19 : ℚ) / ((19 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : e ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 19) hδ (by norm_num [delta, U] : delta 19 (2 + 1) < 2137/956137)

@@ -257,7 +257,7 @@ theorem pair_a_ne_17_3_29 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     have key : R 29 f / ((29 : ℚ) / ((29 : ℚ) - 1)) = 1 - delta 29 f :=
       (div_eq_iff hCq0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 29 f / ((29 : ℚ) / ((29 : ℚ) - 1)) ≤ 30/29 / ((29 : ℚ) / ((29 : ℚ) - 1)) :=
-      (div_le_div_right hCq).mpr hle_q
+      (div_le_div_iff_of_pos_right hCq).mpr hle_q
     have h2 : 1/841 = 1 - 30/29 / ((29 : ℚ) / ((29 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : f ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 29) hδa (by norm_num [delta, U] : delta 29 (2 + 1) < 1/841)
@@ -308,7 +308,7 @@ theorem pair_a_ne_19_2_23 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
     have key : R 23 f / ((23 : ℚ) / ((23 : ℚ) - 1)) = 1 - delta 23 f :=
       (div_eq_iff hCq0).mpr (hR.trans (mul_comm _ _))
     have h1 : R 23 f / ((23 : ℚ) / ((23 : ℚ) - 1)) ≤ 36200/34671 / ((23 : ℚ) / ((23 : ℚ) - 1)) :=
-      (div_le_div_right hCq).mpr hle_q
+      (div_le_div_iff_of_pos_right hCq).mpr hle_q
     have h2 : 1033/797433 = 1 - 36200/34671 / ((23 : ℚ) / ((23 : ℚ) - 1)) := by norm_num
     linarith [key, h1, h2]
   have hcap : f ≤ 2 := exp_le_of_delta_ge (by norm_num : 2 ≤ 23) hδa (by norm_num [delta, U] : delta 23 (2 + 1) < 1033/797433)
