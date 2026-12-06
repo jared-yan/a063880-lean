@@ -2581,7 +2581,8 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
         have hqa : (0:ℚ) < -((12000/11999) - 1) * (73 : ℚ) ^ 2 + (12000/11999) * (73 : ℚ) - 6 := by norm_num
         have hqb : (0:ℚ) < -((12000/11999) - 1) * (11992 : ℚ) ^ 2 + (12000/11999) * (11992 : ℚ) - 6 := by norm_num
         have hlo : (0:ℚ) ≤ (r : ℚ) - (73 : ℚ) := by
-          have h73 : (73 : ℚ) ≤ (r : ℚ) := by exact_mod_cast (by omega : 73 ≤ r)
+          have h73n : 73 ≤ r := by omega
+          have h73 : (73 : ℚ) ≤ (r : ℚ) := by exact_mod_cast h73n
           linarith
         have hhi : (0:ℚ) ≤ (11992 : ℚ) - (r : ℚ) := by
           have h92 : (r : ℚ) ≤ (11992 : ℚ) := by exact_mod_cast htop
