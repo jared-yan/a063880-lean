@@ -34,8 +34,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'Sol63880*.lean') }}
+          # Per-target key: every run saves its own cache entry, so oleans
+          # built for one target persist for the next. (With a single shared
+          # key, later runs got exact-key hits and actions/cache never
+          # re-saved — e.g. P13 chunks b–h evaporated and the wrapper run
+          # had to recompile them in-run.) Restore falls back to the newest
+          # entry for the same toolchain+manifest, then to any older entry
+          # (including ones saved under the previous shared-key scheme).
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ inputs.target }}
           restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
             lake-build-${{ runner.os }}-
 
       - name: Build the A063880 statement module
