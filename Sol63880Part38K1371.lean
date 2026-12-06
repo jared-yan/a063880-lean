@@ -2577,6 +2577,10 @@ theorem kept_ne_13_71 {e f g r : ℕ} (he : 2 ≤ e) (hf : 2 ≤ f) (hg : 2 ≤ 
       have hδr : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ delta r g := by simpa [hr13, hqr'] using hsδ
       have hδcap : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
       have hcon : (1 - (100 / 91) / (((13 : ℚ) / ((13 : ℚ) - 1)) * ((71 : ℚ) / ((71 : ℚ) - 1)) * ((r : ℚ) / ((r : ℚ) - 1)))) / 3 ≤ 2 / (r : ℚ) ^ 2 := le_trans hδr hδcap
+      have hrgap : r ≠ 72 := by
+        intro hgap
+        rw [hgap] at hr
+        norm_num at hr
       have hQ : (0:ℚ) < -((12000/11999) - 1) * (r : ℚ) ^ 2 + (12000/11999) * (r : ℚ) - 6 := by
         have hqa : (0:ℚ) < -((12000/11999) - 1) * (73 : ℚ) ^ 2 + (12000/11999) * (73 : ℚ) - 6 := by norm_num
         have hqb : (0:ℚ) < -((12000/11999) - 1) * (11992 : ℚ) ^ 2 + (12000/11999) * (11992 : ℚ) - 6 := by norm_num
