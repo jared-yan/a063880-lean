@@ -104,9 +104,51 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
       have h2 : 7/134980807 = 1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((12909 : ℚ) / ((12909 : ℚ) - 1))) := by norm_num
       linarith [h1, h2]
     have hs : s = 127 ∨ s = r := by simpa using hs_mem
-    rcases hs with rfl | rfl
+    rcases hs with hseq | hseq
+    · -- argmax q: f ≤ F, then gcd leaves
+      rw [hseq] at hsδ
+      have hδq : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta 127 f := by simpa using hsδ
+      have hcap : f ≤ 3 := exp_le_of_delta_ge (by norm_num : 2 ≤ 127) (by linarith [hδq, hLB]) (by norm_num [delta, U] : delta 127 (3 + 1) < 7/134980807 / 2)
+      rcases (by omega : f = 2 ∨ f = 3) with rfl | rfl
+      · -- f = 2 (gcd leaf, G = 1)
+        have hRq : R 127 2 = 16257/16130 := by norm_num [R, S, U, Finset.sum_range_succ]
+        have hres2 : R r g = 196786000/196758471 := by
+          rw [hRq] at hres
+          field_simp at hres ⊢
+          linarith [hres]
+        have hNat : 196758471 * S r g = 196786000 * U r g := by
+          have hcast : (196758471 : ℚ) * (S r g : ℚ) = (196786000 : ℚ) * (U r g : ℚ) := by
+            have hR : R r g = (S r g : ℚ) / (U r g : ℚ) := rfl
+            rw [hR] at hres2
+            field_simp at hres2 ⊢
+            linarith [hres2]
+          exact_mod_cast hcast
+        obtain ⟨hd1, hd2⟩ := dvd_sub_one_of_R_eq hr (by omega) (by norm_num : 1 ≤ 196786000) (by norm_num : 1 ≤ 196758471) (by decide : Nat.Coprime 196786000 196758471) hNat
+        have hG : Nat.gcd (196786000 - 1) (196758471 - 1) = 1 := by decide
+        have hdvd : r ∣ 1 := hG ▸ Nat.dvd_gcd hd1 hd2
+        have hr1 : r = 1 := Nat.dvd_one.mp hdvd
+        omega
+      · -- f = 3 (gcd leaf, G = 1)
+        have hRq : R 127 3 = 16130/16003 := by norm_num [R, S, U, Finset.sum_range_succ]
+        have hres2 : R r g = 1501820/1501703 := by
+          rw [hRq] at hres
+          field_simp at hres ⊢
+          linarith [hres]
+        have hNat : 1501703 * S r g = 1501820 * U r g := by
+          have hcast : (1501703 : ℚ) * (S r g : ℚ) = (1501820 : ℚ) * (U r g : ℚ) := by
+            have hR : R r g = (S r g : ℚ) / (U r g : ℚ) := rfl
+            rw [hR] at hres2
+            field_simp at hres2 ⊢
+            linarith [hres2]
+          exact_mod_cast hcast
+        obtain ⟨hd1, hd2⟩ := dvd_sub_one_of_R_eq hr (by omega) (by norm_num : 1 ≤ 1501820) (by norm_num : 1 ≤ 1501703) (by decide : Nat.Coprime 1501820 1501703) hNat
+        have hG : Nat.gcd (1501820 - 1) (1501703 - 1) = 1 := by decide
+        have hdvd : r ∣ 1 := hG ▸ Nat.dvd_gcd hd1 hd2
+        have hr1 : r = 1 := Nat.dvd_one.mp hdvd
+        omega
     · -- argmax r: psi concavity kills it
-      have hδr : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta r g := hsδ
+      rw [hseq] at hsδ
+      have hδr : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta r g := by simpa [hqr'] using hsδ
       have hδcap : delta r g ≤ 2 / (r : ℚ) ^ 2 := delta_le_two_div_sq hr2 hg
       have hLB4 : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) ≤ 4 / (r : ℚ) ^ 2 := by linarith [hδr, hδcap]
       have hpsi_le : (r : ℚ) * (219600 - 219583) * (219600/17 - (r : ℚ)) / (4 * 219583) ≤ 1 := by
@@ -162,46 +204,6 @@ theorem pair_c_ne_11_2_127 {f g r : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g)
         rw [hident]
         linarith [hm1, hm2, hm12, hα, e1, e2, hm]
       linarith [hpsi_le, hpsi_gt]
-    · -- argmax q: f ≤ F, then gcd leaves
-      have hδq : (1 - 12200/12103 / ((127 : ℚ) / ((127 : ℚ) - 1) * ((r : ℚ) / ((r : ℚ) - 1)))) / 2 ≤ delta 127 f := hsδ
-      have hcap : f ≤ 3 := exp_le_of_delta_ge (by norm_num : 2 ≤ 127) (by linarith [hδq, hLB]) (by norm_num [delta, U] : delta 127 (3 + 1) < 7/134980807 / 2)
-      rcases (by omega : f = 2 ∨ f = 3) with rfl | rfl
-      · -- f = 2 (gcd leaf, G = 1)
-        have hRq : R 127 2 = 16257/16130 := by norm_num [R, S, U, Finset.sum_range_succ]
-        have hres2 : R r g = 196786000/196758471 := by
-          rw [hRq] at hres
-          field_simp at hres ⊢
-          linarith [hres]
-        have hNat : 196758471 * S r g = 196786000 * U r g := by
-          have hcast : (196758471 : ℚ) * (S r g : ℚ) = (196786000 : ℚ) * (U r g : ℚ) := by
-            have hR : R r g = (S r g : ℚ) / (U r g : ℚ) := rfl
-            rw [hR] at hres2
-            field_simp at hres2 ⊢
-            linarith [hres2]
-          exact_mod_cast hcast
-        obtain ⟨hd1, hd2⟩ := dvd_sub_one_of_R_eq hr (by omega) (by norm_num : 1 ≤ 196786000) (by norm_num : 1 ≤ 196758471) (by decide : Nat.Coprime 196786000 196758471) hNat
-        have hG : Nat.gcd (196786000 - 1) (196758471 - 1) = 1 := by decide
-        have hdvd : r ∣ 1 := hG ▸ Nat.dvd_gcd hd1 hd2
-        have hr1 : r = 1 := Nat.dvd_one.mp hdvd
-        omega
-      · -- f = 3 (gcd leaf, G = 1)
-        have hRq : R 127 3 = 16130/16003 := by norm_num [R, S, U, Finset.sum_range_succ]
-        have hres2 : R r g = 1501820/1501703 := by
-          rw [hRq] at hres
-          field_simp at hres ⊢
-          linarith [hres]
-        have hNat : 1501703 * S r g = 1501820 * U r g := by
-          have hcast : (1501703 : ℚ) * (S r g : ℚ) = (1501820 : ℚ) * (U r g : ℚ) := by
-            have hR : R r g = (S r g : ℚ) / (U r g : ℚ) := rfl
-            rw [hR] at hres2
-            field_simp at hres2 ⊢
-            linarith [hres2]
-          exact_mod_cast hcast
-        obtain ⟨hd1, hd2⟩ := dvd_sub_one_of_R_eq hr (by omega) (by norm_num : 1 ≤ 1501820) (by norm_num : 1 ≤ 1501703) (by decide : Nat.Coprime 1501820 1501703) hNat
-        have hG : Nat.gcd (1501820 - 1) (1501703 - 1) = 1 := by decide
-        have hdvd : r ∣ 1 := hG ▸ Nat.dvd_gcd hd1 hd2
-        have hr1 : r = 1 := Nat.dvd_one.mp hdvd
-        omega
   · -- window: B3 < r < B1n
     push_neg at hmid
     interval_cases r
